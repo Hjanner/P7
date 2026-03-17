@@ -12,10 +12,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--p7-glass);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.3s ease;
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
 }
 
 /* Logo */
@@ -156,6 +156,14 @@
     color: var(--p7-white);
     font-size: 2rem;
     cursor: pointer;
+}
+
+/* Scrolled State — solid dark background once past hero */
+.p7-header.is-scrolled {
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 /* ---- RESPONSIVE ---- */

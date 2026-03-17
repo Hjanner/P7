@@ -61,6 +61,7 @@
     z-index: 10;
     max-width: 1100px;
     padding: 2rem;
+    padding-top: 5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -116,8 +117,8 @@
 /* Headline */
 .p7-headline {
     font-family: var(--font-display);
-    font-size: 5rem;
-    line-height: 1.1;
+    font-size: 4.2rem;
+    line-height: 1.15;
     font-weight: 900;
     color: var(--p7-white);
     letter-spacing: -2px;

@@ -54,7 +54,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    /* ---- Header: transparent on hero, solid on scroll ---- */
+    const header = document.querySelector('.p7-header');
+
+    function updateHeaderState() {
+        if (window.scrollY > 80) {
+            header.classList.add('is-scrolled');
+        } else {
+            header.classList.remove('is-scrolled');
+        }
+    }
+
+    window.addEventListener('scroll', () => {
+        updateActiveNav();
+        updateHeaderState();
+    }, { passive: true });
+
+    updateHeaderState();
 
     /* ---- Smooth Scroll for Anchor Links ---- */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
