@@ -1,0 +1,362 @@
+/* ============================================
+   PISTA 7 - INFO / CONTACTO SECTION
+   ============================================ */
+
+.p7-info-section {
+    background: linear-gradient(135deg, var(--p7-vermillion) 0%, var(--p7-dark-red) 100%);
+    padding: 4rem 2rem;
+    position: relative;
+    color: var(--p7-white);
+    overflow: hidden;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.p7-info-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.p7-bg-logo {
+    position: absolute;
+    right: -5%;
+    bottom: -10%;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 25rem;
+    color: rgba(0, 0, 0, 0.1);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Container */
+.p7-info-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+}
+
+/* Info Column */
+.p7-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.p7-section-title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.p7-section-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 400px;
+    border-left: 3px solid rgba(255, 255, 255, 0.5);
+    padding-left: 1rem;
+}
+
+/* Info Card */
+.p7-info-card {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.p7-info-card .p7-divider {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+}
+
+.p7-info-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.p7-icon-box {
+    width: 50px;
+    height: 50px;
+    background: var(--p7-white);
+    color: var(--p7-vermillion);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.p7-info-content h4 {
+    margin: 0 0 0.5rem 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+.p7-info-content p,
+.p7-info-content a {
+    margin: 0;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    text-decoration: none;
+    display: block;
+}
+
+.p7-info-content .p7-phone {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.p7-info-content .p7-email {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Schedule */
+.p7-schedule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.p7-schedule-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.2rem;
+}
+
+.p7-schedule-list li span:first-child {
+    font-weight: 600;
+}
+
+/* Action Button */
+.p7-action-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    background: transparent;
+    border: 2px solid var(--p7-white);
+    color: var(--p7-white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.p7-action-btn:hover {
+    background: var(--p7-white);
+    color: var(--p7-vermillion);
+}
+
+/* Right Column */
+.p7-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Map */
+.p7-map-wrapper {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.p7-map-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 95%, rgba(230, 0, 0, 0.2) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.p7-map-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(100%) contrast(1.2) invert(10%);
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.p7-map-wrapper:hover .p7-map-iframe {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.p7-map-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--p7-white);
+    color: var(--p7-black);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    z-index: 5;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.p7-map-badge i {
+    color: var(--p7-vermillion);
+}
+
+/* Video Placeholder */
+.p7-video-placeholder {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p7-video-placeholder:hover {
+    border-color: var(--p7-white);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.p7-video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.p7-video-placeholder:hover .p7-video-thumb {
+    opacity: 0.8;
+}
+
+.p7-play-btn {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: var(--p7-vermillion);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--p7-white);
+    font-size: 1.5rem;
+    box-shadow: 0 0 0 5px rgba(230, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.p7-video-placeholder:hover .p7-play-btn {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 10px rgba(230, 0, 0, 0.2);
+}
+
+.p7-video-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    z-index: 5;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    color: var(--p7-white);
+}
+
+.p7-video-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 5;
+    color: var(--p7-white);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 992px) {
+    .p7-info-section {
+        padding: 4rem 1.5rem;
+        justify-content: flex-start;
+        min-height: auto;
+    }
+
+    .p7-info-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .p7-map-wrapper {
+        display: none;
+    }
+
+    .p7-right-col {
+        order: 2;
+    }
+
+    .p7-bg-logo { display: none; }
+}

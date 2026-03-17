@@ -1,0 +1,63 @@
+/* ============================================
+   PISTA 7 - WHATSAPP FLOATING BUTTON
+   ============================================ */
+
+.p7-whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background-color: var(--whatsapp-green);
+    color: #FFF;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Pulse wave effect */
+.p7-whatsapp-float::before,
+.p7-whatsapp-float::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    border: 2px solid var(--whatsapp-green);
+    animation: pulse-green 2s infinite;
+    z-index: -1;
+}
+
+.p7-whatsapp-float::after {
+    animation-delay: 0.5s;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.p7-whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #1ebe57;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    .p7-whatsapp-float {
+        width: 55px;
+        height: 55px;
+        font-size: 30px;
+        bottom: 20px;
+        right: 20px;
+    }
+}

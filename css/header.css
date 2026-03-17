@@ -1,0 +1,167 @@
+/* ============================================
+   PISTA 7 - HEADER / NAVIGATION
+   ============================================ */
+
+.p7-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--p7-glass);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+/* Logo */
+.p7-header .p7-logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: var(--p7-white);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.p7-header .p7-logo span {
+    color: var(--p7-vermillion);
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+/* Nav Links (Desktop) */
+.p7-nav {
+    display: flex;
+    gap: 3rem;
+}
+
+.p7-nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.p7-nav-link:hover,
+.p7-nav-link.active {
+    color: var(--p7-white);
+}
+
+.p7-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--p7-vermillion);
+    transition: width 0.3s ease;
+}
+
+.p7-nav-link:hover::after,
+.p7-nav-link.active::after {
+    width: 100%;
+}
+
+/* Actions */
+.p7-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.p7-header-cta {
+    background-color: var(--p7-vermillion);
+    color: var(--p7-white);
+    text-decoration: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.p7-header-cta:hover {
+    background-color: #ff3300;
+    transform: translateY(-2px);
+}
+
+/* Hamburger (Mobile) */
+.p7-mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--p7-white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Mobile Menu Overlay */
+.p7-mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(15, 15, 15, 0.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.p7-mobile-menu.is-open {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+}
+
+.p7-mobile-menu .p7-nav-link {
+    font-size: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.p7-mobile-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--p7-white);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 992px) {
+    .p7-nav { display: none; }
+    .p7-header-cta { display: none; }
+    .p7-mobile-toggle { display: block; }
+    .p7-header { padding: 1rem; }
+}

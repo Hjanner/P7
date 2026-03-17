@@ -1,0 +1,92 @@
+/* ============================================
+   PISTA 7 - BRAND MARQUEE / CAROUSEL
+   ============================================ */
+
+.p7-marquee-section {
+    background-color: var(--p7-vermillion);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--p7-border-light);
+    border-bottom: 1px solid var(--p7-border-light);
+    box-shadow: 0 5px 20px rgba(230, 0, 0, 0.15);
+    z-index: 30;
+}
+
+/* Edge fade effect */
+.p7-marquee-section::before,
+.p7-marquee-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.p7-marquee-section::before {
+    left: 0;
+    background: linear-gradient(to right, var(--p7-vermillion), transparent);
+}
+
+.p7-marquee-section::after {
+    right: 0;
+    background: linear-gradient(to left, var(--p7-vermillion), transparent);
+}
+
+/* Track */
+.p7-marquee-track {
+    display: flex;
+    gap: 6rem;
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+    will-change: transform;
+    align-items: center;
+}
+
+/* Brand items */
+.p7-brand-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: all 0.4s var(--ease-bounce);
+    opacity: 0.7;
+    position: relative;
+}
+
+.p7-brand-item:hover {
+    opacity: 1;
+    transform: scale(1.35);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+    z-index: 10;
+}
+
+.p7-brand-item i {
+    font-size: 1.8rem;
+    color: var(--p7-white);
+}
+
+.p7-logo-img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    .p7-marquee-section { padding: 0.6rem 0; }
+    .p7-marquee-track { gap: 4rem; animation-duration: 20s; }
+    .p7-brand-item i { font-size: 1.5rem; }
+    .p7-logo-img { height: 24px; }
+}

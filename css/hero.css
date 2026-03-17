@@ -1,0 +1,264 @@
+/* ============================================
+   PISTA 7 - HERO SECTION
+   ============================================ */
+
+#hero {
+    background-color: var(--p7-black);
+    font-family: var(--font-body);
+    color: var(--p7-white);
+    position: relative;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100dvh;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Background Video */
+.p7-bg-video-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.p7-bg-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dark Overlay */
+.p7-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.85) 90%);
+    z-index: 1;
+}
+
+.p7-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+/* Centered Content */
+.p7-content-centered {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Watermark "7" */
+.p7-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 45vw;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: -1;
+    pointer-events: none;
+    line-height: 0;
+    user-select: none;
+}
+
+/* Live Badge */
+.p7-live-badge {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    z-index: 20;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.p7-dot-red {
+    width: 8px;
+    height: 8px;
+    background-color: var(--p7-vermillion);
+    border-radius: 50%;
+    animation: pulse-red 1.5s infinite;
+}
+
+/* Headline */
+.p7-headline {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 1.1;
+    font-weight: 900;
+    color: var(--p7-white);
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.p7-line-wrapper {
+    display: block;
+    overflow: hidden;
+}
+
+.p7-line-inner {
+    display: block;
+    transform: translateY(100%);
+    animation: slideUpTitle 0.8s var(--ease-smooth) forwards;
+}
+
+.p7-line-1 { animation-delay: 0.2s; }
+.p7-line-2 { animation-delay: 0.4s; }
+
+.p7-headline .highlight {
+    color: var(--p7-vermillion);
+    text-shadow: 0 0 50px rgba(230, 0, 0, 0.5);
+}
+
+/* Subtext */
+.p7-subtext {
+    color: var(--p7-tech-gray);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+    max-width: 700px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards 0.8s;
+}
+
+/* CTA Button */
+.p7-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--p7-vermillion);
+    color: var(--p7-white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+    padding: 1.5rem 4.5rem;
+    margin: 2.5rem 0 4.5rem 0;
+    gap: 1rem;
+    border-radius: 4px;
+    border: 2px solid var(--p7-vermillion);
+    box-shadow: 0 0 25px rgba(230, 0, 0, 0.35);
+    transition: all 0.3s var(--ease-smooth);
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.p7-cta-btn:hover {
+    background-color: var(--p7-white);
+    color: var(--p7-vermillion);
+    border-color: var(--p7-white);
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.p7-cta-btn i {
+    font-size: 1.1em;
+}
+
+/* Tags */
+.p7-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--p7-border-light);
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards 1.2s;
+    justify-content: center;
+}
+
+.p7-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--p7-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.p7-tag i {
+    color: var(--p7-vermillion);
+    font-size: 1.1rem;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 992px) {
+    .p7-headline { font-size: 3.5rem; }
+    .p7-subtext { font-size: 1.1rem; }
+    .p7-tags-container { gap: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+    .p7-content-centered { padding: 1.5rem; }
+
+    .p7-headline {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        line-height: 1.1;
+    }
+
+    .p7-subtext {
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .p7-cta-btn {
+        width: auto;
+        max-width: 90%;
+        padding: 1.2rem 3rem;
+        font-size: 1rem;
+        margin: 0 0 3rem 0;
+    }
+
+    .p7-tags-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+        border-top: 1px solid var(--p7-border-light);
+        padding-top: 2rem;
+    }
+
+    .p7-tag {
+        font-size: 0.8rem;
+    }
+}
